@@ -30,6 +30,7 @@ jobs:
           fi
           if [ -f demo/preview.png.b64 ]; then base64 -d demo/preview.png.b64 > demo/preview.png || echo "preview decode failed"; fi
           if [ -f demo/page-044.jpg.b64 ]; then base64 -d demo/page-044.jpg.b64 > demo/page-044.jpg || echo "page-044 decode failed"; fi
+          if [ -f demo/page-044-clean.jpg.b64 ]; then base64 -d demo/page-044-clean.jpg.b64 > demo/page-044-clean.jpg || echo "page-044-clean decode failed"; fi
       - name: Commit decoded files
         run: |
           git config user.name "github-actions"
@@ -39,6 +40,7 @@ jobs:
           if [ -f demo/sample.pdf ]; then git add demo/sample.pdf; fi
           if [ -f demo/preview.png ]; then git add demo/preview.png; fi
           if [ -f demo/page-044.jpg ]; then git add demo/page-044.jpg; fi
+          if [ -f demo/page-044-clean.jpg ]; then git add demo/page-044-clean.jpg; fi
           git diff --cached --quiet || (git commit -m "Add decoded images" && git push) || echo "commit/push skipped"
       - name: Enable Pages from main root
         continue-on-error: true
