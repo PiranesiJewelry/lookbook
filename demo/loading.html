@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Piranesi Couture Christmas 2026 - Sample</title>
+<meta name="description" content="Piranesi Couture Christmas 2026 Lookbook.">
+<meta property="og:title" content="Piranesi Couture Christmas 2026">
+<meta property="og:description" content="Piranesi Couture Christmas 2026 Lookbook.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://piranesijewelry.github.io/lookbook/demo/loading.html">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://piranesijewelry.github.io/lookbook/page-001.jpg">
+<meta property="og:image:secure_url" content="https://piranesijewelry.github.io/lookbook/page-001.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1375">
+<meta property="og:image:alt" content="Piranesi Couture Christmas 2026 lookbook">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Piranesi Couture Christmas 2026">
+<meta name="twitter:image" content="https://piranesijewelry.github.io/lookbook/page-001.jpg">
+<noscript><meta http-equiv="refresh" content="3;url=sample.pdf"></noscript>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;background:#000;color:#fff;overflow:hidden}
+.stage{position:fixed;inset:0;background:#000}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#000}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:blur(20px) brightness(.5);transform:scale(1.15);display:block}
+.fg{position:absolute;top:0;left:0;z-index:1;width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 90%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom,#000 0,#000 90%,rgba(0,0,0,0) 100%)}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:2;height:46%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 12px calc(26px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.9) 55%,rgba(0,0,0,.55) 80%,rgba(0,0,0,0) 100%);font-family:Georgia,"Times New Roman",serif;text-align:center;color:#fff}
+.spinner{display:block;width:clamp(46px,13vw,64px);height:clamp(46px,13vw,64px);margin:0 0 18px;border:6px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:spin .9s linear infinite}
+.load1{margin:0;color:#fff;font-weight:700;font-size:clamp(44px,13vw,64px);line-height:1;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.load2{margin:8px 0 0;color:#fff;font-weight:700;font-size:clamp(28px,8.5vw,38px);line-height:1.1;letter-spacing:.04em;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.fallback{display:inline-block;margin-top:22px;color:#fff;font-size:21px;line-height:1.2;letter-spacing:.03em;text-decoration:underline;text-underline-offset:4px;padding:6px 8px;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{width:72%;max-width:320px;height:4px;margin:20px 0 0;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.progfill{height:100%;width:0;background:#fff;border-radius:2px;transition:width .12s linear}
+.prog.indet .progfill{width:35%;animation:indet 1.3s ease-in-out infinite}
+.pct{margin:10px 0 0;min-height:1em;color:#fff;font-weight:700;font-size:clamp(24px,7vw,32px);line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+@keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="bg" aria-hidden="true"><img src="../page-014-bracelet.jpg" alt="" decoding="async"></div>
+<img id="pg" class="fg" src="../page-014-bracelet.jpg" alt="Piranesi Couture Christmas 2026 lookbook" decoding="async" fetchpriority="high">
+<div class="bottom" role="status" aria-live="polite">
+<span class="spinner" aria-hidden="true"></span>
+<p class="load1">Loading...</p>
+<p class="load2">please wait</p>
+<div class="prog" id="prog" aria-hidden="true"><div class="progfill" id="progfill"></div></div>
+<p class="pct" id="pct">0%</p>
+<a class="fallback" id="go" href="sample.pdf" onclick="window.location.reload(); return false;">Tap here if it doesn't open.</a>
+</div>
+</div>
+<script>
+(function(){
+  var url=document.getElementById('go').href;
+  var bar=document.getElementById('prog');
+  var fill=document.getElementById('progfill');
+  var pct=document.getElementById('pct');
+  var gone=false;
+  function setPct(n){
+    n=Math.max(0,Math.min(100,Math.floor(n)));
+    fill.style.width=n+'%';
+    pct.textContent=n+'%';
+  }
+  function indet(){ bar.classList.add('indet'); pct.textContent=''; }
+  function direct(){
+    if(gone) return;
+    gone=true;
+    location.replace(url);
+  }
+  function openBlob(parts){
+    if(gone) return;
+    gone=true;
+    setPct(100);
+    var blobUrl=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));
+    setTimeout(function(){ location.replace(blobUrl); },600);
+  }
+  function start(){
+    if(!window.fetch){ direct(); return; }
+    fetch(url,{credentials:'omit',cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('bad status');
+      if(!r.body||!r.body.getReader){
+        indet();
+        return r.blob().then(function(b){ openBlob([b]); });
+      }
+      var total=parseInt(r.headers.get('Content-Length')||'0',10);
+      if(!total) indet();
+      var reader=r.body.getReader();
+      var chunks=[], received=0;
+      function pump(){
+        return reader.read().then(function(res){
+          if(res.done){ openBlob(chunks); return; }
+          chunks.push(res.value);
+          received+=res.value.byteLength;
+          if(total) setPct(received/total*100);
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function(){ direct(); });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
