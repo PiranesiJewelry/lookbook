@@ -1,0 +1,34 @@
+name: pages
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode images
+        run: |
+          for f in page-014.jpg page-001.jpg; do
+            if [ -f "$f.b64" ]; then base64 -d "$f.b64" > "$f"; fi
+          done
+          ls -la
+      - name: Commit decoded images
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add page-014.jpg page-001.jpg
+          git diff --cached --quiet || (git commit -m "Add decoded images" && git push)
+      - name: Enable Pages from main root
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/pages -f "source[branch]=main" -f "source[path]=/" || gh api repos/${{ github.repository }}/pages || true
