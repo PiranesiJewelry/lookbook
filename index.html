@@ -59,15 +59,24 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#000;color:#fff;o
     if(started) return;
     started=true;
     if(!window.fetch){ direct(); return; }
-    fetch(url,{mode:'cors',credentials:'omit'}).then(function(r){
+    var ctrl=window.AbortController?new AbortController():null;
+    var opts={mode:'cors',credentials:'omit'};
+    if(ctrl) opts.signal=ctrl.signal;
+    var fallbackTimer=setTimeout(function(){
+      if(gone) return;
+      if(ctrl){ try{ ctrl.abort(); }catch(e){} }
+      direct();
+    },4000);
+    fetch(url,opts).then(function(r){
       if(!r.ok) throw new Error('bad status');
       return r.blob();
     }).then(function(b){
+      clearTimeout(fallbackTimer);
       if(gone) return;
       gone=true;
       var blobUrl=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));
       location.replace(blobUrl);
-    }).catch(function(){ direct(); });
+    }).catch(function(){ clearTimeout(fallbackTimer); direct(); });
   }
   if(img.complete && img.naturalWidth>0){ start(); }
   else {
