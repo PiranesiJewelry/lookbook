@@ -1,0 +1,45 @@
+name: Publish one-link test lookbook
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'test-one-link-2026-12-30/**'
+      - '.github/workflows/test-one-link-2026-12-30.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare separate test gallery
+        run: |
+          set -euo pipefail
+          d='test-one-link-2026-12-30'
+          mkdir -p "$d/images" "$d/full"
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          import base64, io, pathlib, urllib.request
+          from PIL import Image
+          d=pathlib.Path('test-one-link-2026-12-30')
+          (d/'email-photo.jpg').write_bytes(base64.b64decode((d/'email-photo.jpg.b64').read_text()))
+          for i in range(1,25):
+              req=urllib.request.Request(f'https://michelpiranesi.com/spring-2026-page/{i}.webp',headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  data=r.read()
+              (d/'full'/f'{i}.webp').write_bytes(data)
+              im=Image.open(io.BytesIO(data)).convert('RGB')
+              im.resize((880,1120),Image.Resampling.LANCZOS).save(d/'images'/f'{i}.webp','WEBP',quality=80,method=6)
+          (d/'email-photo.jpg.b64').unlink()
+          PY
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$d"
+          if ! git diff --cached --quiet; then
+            git commit -m "Add images for separate one-link test lookbook"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
